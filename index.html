@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1> To-Do App</h1>
+
+  <div class="form-box">
+    <h2>Add Task</h2>
+    <div class="form-row">
+      <input type="text" id="titleInput" placeholder="Task title" />
+      <select id="priorityInput">
+        <option value="1">Priority 1</option>
+        <option value="2">Priority 2</option>
+        <option value="3" selected>Priority 3</option>
+        <option value="4">Priority 4</option>
+        <option value="5">Priority 5</option>
+      </select>
+      <input type="date" id="dueDateInput" />
+      <button class="btn-primary" onclick="addTask()">Add</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="🔍 Search..." oninput="renderTasks()" />
+    <select id="sortSelect" onchange="renderTasks()">
+      <option value="none">No Sort</option>
+      <option value="date">Sort by Date</option>
+      <option value="priority">Sort by Priority</option>
+    </select>
+  </div>
+
+  <div class="task-list" id="taskList"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2> Update Task</h2>
+    <input type="text" id="editTitle" placeholder="New title" />
+    <select id="editPriority">
+      <option value="1">Priority 1</option>
+      <option value="2">Priority 2</option>
+      <option value="3">Priority 3</option>
+      <option value="4">Priority 4</option>
+      <option value="5">Priority 5</option>
+    </select>
+    <input type="date" id="editDueDate" />
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveUpdate()">Save</button>
+      <button class="btn-warning" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
